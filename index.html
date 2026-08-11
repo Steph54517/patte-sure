@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Patte Sûre — Fiche animal</title>
+<style>
+:root{
+  --bg:#070707;
+  --panel:#111;
+  --panel2:#161616;
+  --gold:#e5ad42;
+  --gold2:#ffcc63;
+  --gold-dim:#6f4b17;
+  --line:#4c3212;
+  --text:#f3f3f3;
+  --muted:#b6b6b6;
+  --blue:#1591ff;
+  --pink:#ff5f93;
+  --neutral:#949494;
+}
+*{box-sizing:border-box}
+html{background:#000}
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 20%,#17120a 0,#090909 38%,#040404 100%);
+  color:var(--text);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+}
+a{color:inherit}
+.page{
+  width:min(100%,720px);
+  margin:0 auto;
+  background:#080808;
+  min-height:100vh;
+  overflow:hidden;
+  box-shadow:0 0 70px #000;
+}
+.hero{
+  position:relative;
+  height:430px;
+  overflow:hidden;
+  background:#17100a;
+}
+.hero img.pet-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+  display:block;
+}
+.hero:after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 100%);
+  pointer-events:none;
+}
+.brand{
+  position:absolute;
+  top:22px;left:24px;
+  z-index:2;
+  display:flex;align-items:center;gap:10px;
+  color:var(--gold2);
+  font-family:Georgia,serif;
+  font-size:25px;
+  text-shadow:0 2px 12px rgba(0,0,0,.8);
+}
+.brand-logo{width:48px;height:48px;border-radius:14px;object-fit:cover;border:1px solid rgba(229,173,66,.55);box-shadow:0 5px 18px rgba(0,0,0,.45)}
+.identity{
+  margin:-20px 24px 0;
+  position:relative;
+  z-index:3;
+  min-height:170px;
+  display:grid;
+  grid-template-columns:116px 1fr 76px;
+  gap:18px;
+  align-items:center;
+  padding:20px 24px;
+  border:1.5px solid var(--gold);
+  border-radius:26px;
+  background:linear-gradient(135deg,#111,#0b0b0b);
+  box-shadow:0 15px 34px rgba(0,0,0,.48);
+}
+.nfc-mark{
+  width:104px;height:104px;border-radius:50%;
+  border:2px solid var(--gold);
+  display:grid;place-items:center;
+  color:var(--gold2);
+  font-weight:800;
+  background:radial-gradient(circle,#17120a,#090909 70%);
+  text-align:center;
+}
+.nfc-mark .paw{font-size:34px;line-height:1}
+.nfc-mark .waves{font-size:18px;letter-spacing:-3px;margin-top:2px}
+.nfc-mark .nfc{font-size:15px;margin-top:4px}
+.identity h1{
+  font-family:Georgia,serif;
+  font-size:62px;
+  line-height:.95;
+  margin:0 0 10px;
+  color:var(--gold2);
+  letter-spacing:-1px;
+}
+.identity p{
+  margin:0;
+  color:#ddd;
+  font-size:20px;
+  line-height:1.35;
+}
+.shield{
+  width:64px;height:72px;
+  border:5px solid #5a3b11;
+  border-radius:10px 10px 24px 24px;
+  display:grid;place-items:center;
+  color:#7e571a;
+  font-size:36px;
+  opacity:.9;
+}
+.lost-banner{margin:18px 24px 0;border:1px solid #a63838;background:linear-gradient(135deg,#2a0e0e,#130909);color:#ffabab;border-radius:18px;padding:13px 16px;text-align:center;font-weight:800;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+.content{padding:26px 24px 34px}
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--gold2);
+  font-family:Georgia,serif;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  font-size:22px;
+  margin:8px 0 20px;
+}
+.section-title:before,.section-title:after{
+  content:"";height:1px;flex:1;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.sex-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+.sex{
+  min-height:84px;
+  border:1px solid #555;
+  border-radius:17px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#141414,#0c0c0c);
+  color:#aaa;
+  font-size:18px;
+}
+.sex .sym{font-size:35px}
+.sex.male.active{
+  border-color:#2da1ff;
+  background:linear-gradient(135deg,#073c6e,#111);
+  color:#c9e8ff;
+}
+.sex.male .sym{color:#79bcff}
+.sex.female.active{
+  border-color:var(--pink);
+  background:linear-gradient(135deg,#5a1530,#111);
+  color:#ffd4e2;
+}
+.sex.female .sym{color:var(--pink)}
+.sex.neutral.active{
+  border-color:#aaa;
+  background:linear-gradient(135deg,#333,#111);
+  color:#eee;
+}
+.info-card{
+  border:1.5px solid var(--gold-dim);
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#151515,#0b0b0b);
+}
+.row{
+  display:grid;
+  grid-template-columns:42px 1fr minmax(150px,45%);
+  align-items:center;
+  gap:10px;
+  padding:18px 18px;
+  border-bottom:1px solid #3b2810;
+  min-height:74px;
+}
+.row:last-child{border-bottom:0}
+.row .ico{
+  color:var(--gold2);
+  font-size:28px;
+  text-align:center;
+}
+.row .label{
+  color:#cfcfcf;
+  font-size:18px;
+}
+.row .value{
+  text-align:right;
+  color:#eee;
+  font-size:18px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.row.address-row{cursor:pointer}
+.row.address-row:hover{background:#17120a}
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:18px;
+}
+.action{
+  min-height:94px;
+  border:1.5px solid var(--gold);
+  border-radius:18px;
+  background:linear-gradient(145deg,#17130d,#0b0b0b);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:12px;
+  color:var(--gold2);
+  font-weight:800;
+  text-align:left;
+  line-height:1.25;
+}
+.action .round{
+  width:50px;height:50px;border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:26px;flex:0 0 auto;
+}
+.action:hover,.action:active{filter:brightness(1.13)}
+.action.disabled{opacity:.42;pointer-events:none}
+.private-note{
+  color:#777;
+  text-align:center;
+  font-size:12px;
+  margin-top:18px;
+}
+@media(max-width:560px){
+  .hero{height:390px}
+  .brand{font-size:22px;left:18px}
+  .identity{
+    margin:-18px 18px 0;
+    grid-template-columns:86px 1fr 54px;
+    gap:13px;
+    padding:18px;
+    min-height:145px;
+  }
+  .nfc-mark{width:80px;height:80px}
+  .nfc-mark .paw{font-size:28px}
+  .identity h1{font-size:48px}
+  .identity p{font-size:17px}
+  .shield{width:46px;height:54px;font-size:25px;border-width:4px}
+  .content{padding:22px 18px 30px}
+  .section-title{font-size:18px;gap:8px}
+  .sex-row{gap:9px}
+  .sex{min-height:72px;font-size:15px;gap:7px}
+  .sex .sym{font-size:29px}
+  .row{
+    grid-template-columns:34px 1fr minmax(125px,44%);
+    padding:15px 14px;
+    min-height:66px;
+  }
+  .row .ico{font-size:23px}
+  .row .label,.row .value{font-size:15.5px}
+  .actions{gap:9px}
+  .action{min-height:84px;padding:9px 7px;font-size:13px;gap:7px}
+  .action .round{width:39px;height:39px;font-size:20px}
+}
+@media(max-width:390px){
+  .hero{height:355px}
+  .identity{
+    grid-template-columns:72px 1fr 0;
+  }
+  .shield{display:none}
+  .nfc-mark{width:68px;height:68px}
+  .identity h1{font-size:42px}
+  .identity p{font-size:15px}
+  .sex{font-size:13px}
+  .row{grid-template-columns:30px 1fr minmax(110px,43%)}
+  .row .label,.row .value{font-size:14px}
+  .action{font-size:12px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <img id="photo" class="pet-photo" src="assets/rocky-demo.png" alt="Photo de l’animal">
+    <div class="brand">
+      <img class="brand-logo" src="assets/brand_mark.jpg" alt="Logo Patte Sûre">
+      <div>Patte Sûre</div>
+    </div>
+  </section>
+
+  <section class="identity">
+    <div class="nfc-mark">
+      <div>
+        <div class="waves">)))</div>
+        <div class="paw">🐾</div>
+        <div class="nfc">NFC</div>
+      </div>
+    </div>
+    <div>
+      <h1 id="petName">Rocky</h1>
+      <p>Merci pour votre bienveillance.<br>Sa famille compte sur vous.</p>
+    </div>
+    <div class="shield">✓</div>
+  </section>
+  <div id="lostBanner" class="lost-banner hidden">⚠️ ANIMAL PERDU — Merci de contacter sa famille rapidement.</div>
+
+  <main class="content">
+    <div class="section-title">🐾 Informations sur l’animal 🐾</div>
+
+    <div class="sex-row">
+      <div id="male" class="sex male"><span class="sym">♂</span><span>Mâle</span></div>
+      <div id="female" class="sex female"><span class="sym">♀</span><span>Femelle</span></div>
+      <div id="neutral" class="sex neutral"><span class="sym">?</span><span>Non renseigné</span></div>
+    </div>
+
+    <section class="info-card">
+      <div class="row">
+        <div class="ico">🐾</div>
+        <div class="label">Espèce</div>
+        <div id="species" class="value">Chien</div>
+      </div>
+      <div class="row">
+        <div class="ico">🏅</div>
+        <div class="label">Race</div>
+        <div id="breed" class="value">Golden Retriever</div>
+      </div>
+      <div class="row">
+        <div class="ico">👤</div>
+        <div class="label">Propriétaire</div>
+        <div id="owner" class="value">Jean Dupont</div>
+      </div>
+      <div id="addressRow" class="row address-row">
+        <div class="ico">📍</div>
+        <div class="label">Adresse de retour</div>
+        <div id="address" class="value">12 Rue des Lilas,<br>75017 Paris, France</div>
+      </div>
+      <div class="row">
+        <div class="ico">✚</div>
+        <div class="label">Informations médicales</div>
+        <div id="medical" class="value">Aucune information médicale connue</div>
+      </div>
+      <div class="row">
+        <div class="ico">●</div>
+        <div class="label">Message important</div>
+        <div id="message" class="value">Rocky est très affectueux, merci de le rassurer.</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a id="call" class="action" href="tel:+33612345678">
+        <span class="round">☎</span><span>APPELER<br>LE PROPRIÉTAIRE</span>
+      </a>
+      <a id="sms" class="action" href="sms:+33612345678">
+        <span class="round">💬</span><span>ENVOYER<br>UN SMS</span>
+      </a>
+      <a id="maps" class="action" href="#" target="_blank" rel="noopener">
+        <span class="round">📍</span><span>OUVRIR DANS<br>MAPS</span>
+      </a>
+    </div>
+
+    <div class="private-note">Les informations affichées sont celles choisies par le propriétaire.</div>
+  </main>
+</div>
+
+<script>
+const qs = new URLSearchParams(location.search);
+const demoMode = !qs.toString();
+const first = (...keys) => { for (const k of keys) { const v = qs.get(k); if (v !== null && v !== '') return v; } return ''; };
+const text = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+const compactRaw = first('x');
+let compact = null;
+if(compactRaw){
+  const p=compactRaw.split('_');
+  const speciesMap={D:'Chien',C:'Chat',L:'Lapin',O:'Oiseau',T:'Tortue',H:'Hamster',G:"Cochon d’Inde",F:'Furet',E:'Cheval',P:'Poisson',A:'Autre'};
+  compact={name:(p[0]||'Mon-animal').replace(/-/g,' '),species:speciesMap[p[1]]||'Autre',sex:p[2]||'N',phone:p[3]||'',postal:p[4]||'',lost:p[5]==='1'};
+}
+const data = {
+  id: first('i','id'),
+  name: compact?.name || first('n','name') || (demoMode ? 'Rocky' : 'Mon animal'),
+  species: compact?.species || first('e','species') || (demoMode ? 'Chien' : 'Non renseignée'),
+  breed: first('r','breed') || (demoMode ? 'Golden Retriever' : 'Non renseignée'),
+  ownerFirst: first('of','owner_first') || (demoMode ? 'Jean' : ''),
+  ownerLast: first('ol','owner_last') || (demoMode ? 'Dupont' : ''),
+  phone1: compact?.phone || first('p','phone1') || (demoMode ? '+33612345678' : ''),
+  phone2: first('p2','phone2'),
+  address: first('a','address') || (demoMode ? '12 Rue des Lilas' : ''),
+  postal: compact?.postal || first('z','postal') || (demoMode ? '75017' : ''),
+  city: first('c','city') || (demoMode ? 'Paris' : ''),
+  country: first('country') || (demoMode ? 'France' : ''),
+  medical: first('m','medical') || 'Aucune information médicale connue',
+  message: first('msg','message') || (demoMode ? 'Rocky est très affectueux, merci de le rassurer.' : 'Merci de prendre soin de moi et de contacter ma famille.'),
+  sex: (compact?.sex || first('s','sex') || 'M').toUpperCase(),
+  photo: first('ph','photo') || 'assets/rocky-demo.png',
+  showAddress: (first('sa','show_address') || '1') !== '0',
+  lost: compact ? !!compact.lost : (first('l','lost') || '0') === '1'
+};
+
+text('petName',data.name); document.title=`${data.name} — Patte Sûre`;
+text('species',data.species); text('breed',data.breed);
+text('owner',[data.ownerFirst,data.ownerLast].filter(Boolean).join(' ') || 'Non renseigné');
+text('medical',data.medical); text('message',data.message);
+const img=document.getElementById('photo'); img.src=data.photo; img.alt=`Photo de ${data.name}`;
+img.onerror=()=>{img.onerror=null;img.src='assets/rocky-demo.png'};
+
+['male','female','neutral'].forEach(id=>document.getElementById(id).classList.remove('active'));
+if(['M','MALE','MÂLE'].includes(data.sex)) document.getElementById('male').classList.add('active');
+else if(['F','FEMALE','FEMELLE'].includes(data.sex)) document.getElementById('female').classList.add('active');
+else document.getElementById('neutral').classList.add('active');
+
+const loc=[data.postal,data.city,data.country].filter(Boolean).join(' ');
+const fullAddress=[data.address,loc].filter(Boolean).join(', ');
+const addressEl=document.getElementById('address');
+if(data.showAddress && data.address){ addressEl.innerHTML=`${escapeHtml(data.address)}<br>${escapeHtml(loc)}`; }
+else { addressEl.textContent=[data.postal,data.city].filter(Boolean).join(' ') || 'Adresse masquée'; }
+
+const mapsQuery=(data.showAddress && data.address) ? fullAddress : [data.postal,data.city].filter(Boolean).join(' ');
+const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapsQuery);
+const maps=document.getElementById('maps'); maps.href=mapsUrl;
+document.getElementById('addressRow').onclick=()=>{ if(mapsQuery) location.href=mapsUrl; };
+
+const tel=(data.phone1||'').replace(/\s+/g,'');
+const call=document.getElementById('call'), sms=document.getElementById('sms');
+if(tel){ call.href='tel:'+tel; sms.href='sms:'+tel; }
+else { call.classList.add('disabled'); sms.classList.add('disabled'); call.removeAttribute('href'); sms.removeAttribute('href'); }
+
+if(data.lost){
+  document.getElementById('lostBanner').classList.remove('hidden');
+  document.querySelector('.identity p').innerHTML='Je suis perdu.<br>Merci de contacter rapidement ma famille.';
+  document.querySelector('.shield').style.color='#d34e4e';
+  document.querySelector('.shield').style.borderColor='#6f2525';
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+</script>
+</body>
+</html>
